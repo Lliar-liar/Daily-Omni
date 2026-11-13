@@ -7,6 +7,7 @@ This is the official repository of Daily-Omni: Towards Audio-Visual Reasoning wi
   [[💻 Project Page](https://lliar-liar.github.io/Daily-Omni/)]
   [[📊 Dataset](https://huggingface.co/datasets/liarliar/Daily-Omni)]
   [[🏆 Leaderboard](https://lliar-liar.github.io/Daily-Omni/#leaderboard)]
+  [[📤 Submit Results](#submitting-results)]
 </div></font>
 
 ![Examples of Daily-Omni Benchmark](assets/qa_example.drawio.png)
@@ -111,6 +112,37 @@ Closed-source models are marked with `(Closed)` and open-source models with `(Op
 | Deepseek-V3 (671B) (Open) | 31.93 | 41.22 | 29.02 | 29.41 | 44.81 | 46.29 | 35.24 | 36.00 | 35.59 |
 | Qwen2.5-14B-Instruct (Open) | 30.25 | 39.69 | 27.98 | 28.43 | 42.21 | 42.86 | 32.15 | 35.82 | 33.83 |
 
+
+## Submitting Results
+
+We welcome leaderboard submissions, including private API models. Public model weights are not required. Agentic frameworks are also eligible for the audio-visual main leaderboard and will be explicitly labeled **Agentic Framework**, with the underlying models/APIs identified.
+
+### Evaluation and required materials
+
+Run your own evaluation on the public Daily-Omni release (`Videos.tar` and `qa.json`) linked in this README. **There is no additional hidden test split.** Use both audio and video for the audio-visual leaderboard, and record the dataset revision, code version, and inference settings. The scripts in `test_model_api/` and `test_model/` can serve as references.
+
+Please provide:
+
+- **Overall and subset scores**, including the task categories and duration-based subsets shown in the leaderboard.
+- **Raw per-question outputs from your self-evaluation**, with question identifiers and final predictions. Retain failed or invalid responses and report their status.
+- **Model and evaluation details**: model/API name and version, prompts, audio/video preprocessing, generation settings, call budgets, retry policy, and how failed requests are scored. For agentic frameworks, also describe the framework, underlying models/APIs, repeated calls, and any clip-revisiting strategy.
+
+Submit these materials through a GitHub issue, or contact the maintainers to arrange a private submission. For anonymous listing or delayed publication, agree on the submission and publication arrangements before posting identifying information publicly.
+
+### Optional evaluation code
+
+**Providing evaluation code is optional.** If you can share it, please open a PR integrating your evaluator into `test_model_api/`, with environment/setup instructions and the commands needed to run the evaluation.
+
+### Review and publication
+
+Teams run their own evaluations. We review the submitted per-question outputs, configuration, and reported scores, and may rerun the evaluation when needed for verification.
+
+**The leaderboard is updated after verification is complete, with no fixed update schedule.** For delayed-publication submissions, we follow the agreed release timing.
+
+- **Anonymous listing and delayed publication are supported.** Specify your preferred display name and publication timing in advance.
+- **Withdrawal requests** can be discussed with the maintainers individually.
+- **Leaderboard submission is free.** There is no overall limit on submissions from a team. By default, each model version should be submitted once; new models or updated weights are eligible for a new submission.
+- Use of the dataset and evaluation code remains subject to their respective published licenses.
 
 ## Requirements
 
