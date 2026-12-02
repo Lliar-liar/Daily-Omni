@@ -536,7 +536,7 @@ in a vlog, and (3) Logical Inference in an educational video. Correct answers ar
 
     <h3>Omni-Modal Language Models (With Visual and Audio)</h3>
     <div class="table-container">
-        <table class="leaderboard" aria-describedby="qwen-api-note qwen38-agibot-note">
+        <table class="leaderboard" aria-describedby="qwen-api-note qwen38-agibot-note abot-note">
             <thead>
                 <tr>
                     <th>Methods</th>
@@ -552,6 +552,10 @@ in a vlog, and (3) Logical Inference in an educational video. Correct answers ar
                 </tr>
             </thead>
             <tbody>
+                <tr>
+                    <td class="model-name">ABot-Omni-Preview (Agentic Framework) (Closed)<sup>§</sup></td>
+                    <td>89.92</td><td>91.60</td><td>87.56</td><td>84.97</td><td>89.61</td><td>89.71</td><td>86.55</td><td>90.55</td><td>88.39</td>
+                </tr>
                 <tr>
                     <td class="model-name">AGIBOT WITA-Omni 1.0 (Closed)</td>
                     <td>89.08</td><td>90.08</td><td>83.94</td><td>84.31</td><td>84.42</td><td>86.86</td><td>84.85</td><td>87.82</td><td>86.22</td>
@@ -641,6 +645,7 @@ in a vlog, and (3) Logical Inference in an educational video. Correct answers ar
     </div>
     <p id="qwen-api-note" class="leaderboard-note"><sup>†</sup> Qwen3.5-Omni-Plus returned valid answers for 1,175 of 1,197 samples. The remaining 22 samples could not be evaluated after repeated API attempts because of request-size limits (13) and content filtering (9). Scores use the valid API responses in each subset as the denominator.</p>
     <p id="qwen38-agibot-note" class="leaderboard-note"><sup>‡</sup> Results for Qwen3.8-Omni-Flash (thinking / xhigh) were provided by AGIBOT.</p>
+    <p id="abot-note" class="leaderboard-note"><sup>§</sup> ABot-Omni-Preview is a closed-source Agentic Framework built on the Qwen3.8-Omni-Flash (thinking / xhigh) and Qwen3.5-Omni-Plus APIs. Results were self-evaluated by the ABot team on all 1,197 questions (no missing answers), and the per-question raw outputs were submitted for review.</p>
 
     <h3>Omni-Modal Language Models (Visual Only)</h3>
     <div class="table-container">
@@ -887,7 +892,7 @@ in a vlog, and (3) Logical Inference in an educational video. Correct answers ar
         ];
 
         chartRows.forEach((row, index) => {
-            const name = row.cells[0].textContent.replace(/[†‡]/g, "").trim();
+            const name = row.cells[0].textContent.replace(/[†‡§]/g, "").trim();
             const displayName = name.replace(/\s+\((?:Closed|Open)\)$/, "");
             const score = Number.parseFloat(row.cells[row.cells.length - 1].textContent);
             const iconFamily = iconFamilies.find(({ pattern }) => pattern.test(displayName)) || {

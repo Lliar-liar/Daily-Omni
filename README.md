@@ -13,6 +13,7 @@ This is the official repository of Daily-Omni: Towards Audio-Visual Reasoning wi
 ![Examples of Daily-Omni Benchmark](assets/qa_example.drawio.png)
 
 ## News
+- [2026-12-02] Added ABot-Omni-Preview (Agentic Framework, closed-source) to the audio-visual leaderboard, reaching 88.39% average accuracy. We thank the ABot team for the submission.
 - [2026-10-26] Added [AGIBOT WITA-Omni 1.0](https://www.agibot.com/) and Qwen3.8-Omni-Flash (thinking / xhigh) to the audio-visual leaderboard. We thank AGIBOT for providing the Qwen3.8-Omni-Flash results.
 - [2026-07-26] Added AGIBOT X-Lab WITA-Omni Preview, Qwen3.5-Omni-Plus, Gemini 3.1 Pro Preview, and Doubao Seed 2.0 Lite to the audio-visual leaderboard. We thank AGIBOT for providing the evaluation results for Gemini, Doubao, and Qwen, and congratulate AGIBOT X-Lab WITA-Omni Preview on achieving the best performance on Daily-Omni!
 - [2026-04-27] Added NVIDIA Nemotron 3 Nano Omni 30B A3B to the leaderboard as the current top evaluated open-weight omni-modal model.
@@ -38,6 +39,7 @@ Closed-source models are marked with `(Closed)` and open-source models with `(Op
 
 | Methods | AV Align | Comparison | Context Understanding | Event Sequence | Inference | Reasoning | 30s | 60s | Avg |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ABot-Omni-Preview (Agentic Framework) (Closed)<sup>§</sup> | 89.92 | 91.60 | 87.56 | 84.97 | 89.61 | 89.71 | 86.55 | 90.55 | 88.39 |
 | AGIBOT WITA-Omni 1.0 (Closed) | 89.08 | 90.08 | 83.94 | 84.31 | 84.42 | 86.86 | 84.85 | 87.82 | 86.22 |
 | AGIBOT X-Lab WITA-Omni Preview (Closed) | 86.13 | 89.31 | 81.87 | 84.64 | 85.06 | 85.71 | 83.62 | 87.09 | 85.21 |
 | Qwen3.8-Omni-Flash (thinking / xhigh) (Closed)<sup>‡</sup> | 84.50 | 88.50 | 85.00 | 83.00 | 87.00 | 85.70 | 82.40 | 88.40 | 85.10 |
@@ -63,6 +65,8 @@ Closed-source models are marked with `(Closed)` and open-source models with `(Op
 <sup>†</sup> Qwen3.5-Omni-Plus returned valid answers for 1,175 of 1,197 samples. The remaining 22 samples could not be evaluated after repeated API attempts because of request-size limits (13) and content filtering (9). Its scores use the valid API responses in each subset as the denominator.
 
 <sup>‡</sup> Results for Qwen3.8-Omni-Flash (thinking / xhigh) were provided by AGIBOT.
+
+<sup>§</sup> ABot-Omni-Preview is a closed-source Agentic Framework built on the Qwen3.8-Omni-Flash (thinking / xhigh) and Qwen3.5-Omni-Plus APIs. Results were self-evaluated by the ABot team on all 1,197 questions (no missing answers), and the per-question raw outputs were submitted for review.
 
 ### Omni-Modal Language Models (Visual Only)
 
